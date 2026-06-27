@@ -15,6 +15,9 @@ env/
 !/build/.gitkeep
 /dist/
 
+# Inno Setup compiled installer (Phase 4)
+/installer/Output/
+
 # Test fixtures / scratch outputs
 /samples/
 *.log
