@@ -1,0 +1,21 @@
+VideoMerger
+===========
+
+VideoMerger is free software.
+
+This application bundles FFmpeg (https://ffmpeg.org), a separate program used to
+perform the actual video merging. The bundled FFmpeg build is licensed under the
+GNU General Public License (GPL) version 3. FFmpeg is a trademark of Fabrice
+Bellard, originator of the FFmpeg project.
+
+Because a GPL-licensed FFmpeg build is distributed with this installer, the
+combined work is distributed under the terms of the GNU GPL v3. You may obtain
+the FFmpeg source code from https://ffmpeg.org and its license text from
+https://www.gnu.org/licenses/gpl-3.0.html.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
