@@ -48,10 +48,19 @@ python -m src.cli --reencode merged.mp4 clip1.mp4 clip2.mp4
 python -m src.main
 ```
 
+## Build the .exe (Phase 3 — DONE)
+```powershell
+pip install -r requirements.txt
+powershell -ExecutionPolicy Bypass -File scripts\fetch_ffmpeg.ps1   # if bin/ empty
+python -m PyInstaller --noconfirm --clean VideoMerger.spec
+# -> dist\VideoMerger\VideoMerger.exe  (one-folder, windowed)
+```
+Headless/scriptable mode: `VideoMerger.exe --cli out.mp4 a.mp4 b.mp4`
+
 ## Roadmap
 - [x] **Phase 1** — Project scaffold, bundled FFmpeg, merge engine + CLI (verified).
 - [x] **Phase 2** — PySide6 GUI: drag-drop, reorderable list, progress bar, dark theme (verified).
-- [ ] **Phase 3** — Package into `VideoMerger.exe` with PyInstaller.
+- [x] **Phase 3** — Package into `VideoMerger.exe` with PyInstaller (verified, FFmpeg bundled).
 - [ ] **Phase 4** — Build `VideoMergerSetup.exe` installer with Inno Setup.
 - [ ] **Phase 5** — Testing matrix + optional code signing.
 
