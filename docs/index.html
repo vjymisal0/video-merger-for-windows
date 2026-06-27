@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoMerger — Free Windows app to merge videos seamlessly</title>
+  <meta name="description" content="VideoMerger is a free Windows app that merges two or more videos into one seamlessly. No ads, no watermark, works offline. Download for Windows 10/11." />
+  <link rel="icon" href="favicon.ico" />
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:title" content="VideoMerger — Merge videos seamlessly, free" />
+  <meta property="og:description" content="A free Windows app that merges two or more videos into one. No ads, no watermark, works offline." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="screenshots/mergedvideos.png" />
+
+  <style>
+    :root {
+      --bg: #15171e;
+      --bg2: #1c1f29;
+      --card: #232735;
+      --line: #2e323f;
+      --blue: #4c8bf5;
+      --blue2: #3f7ce0;
+      --text: #e6e8ee;
+      --muted: #9aa0ad;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Inter, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(21,23,30,.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 20px; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; }
+    .nav-links a { color: var(--muted); margin-left: 24px; font-size: 15px; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { text-align: center; padding: 84px 0 56px; }
+    .hero img.logo { width: 96px; height: 96px; border-radius: 22px; margin-bottom: 24px;
+      box-shadow: 0 12px 40px rgba(76,139,245,.35); }
+    .hero h1 { font-size: 48px; line-height: 1.1; letter-spacing: -1px; }
+    .hero h1 .grad {
+      background: linear-gradient(90deg, #4c8bf5, #7db0ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.tag { font-size: 20px; color: var(--muted); margin: 18px auto 32px; max-width: 620px; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--blue); color: #fff; font-weight: 700; font-size: 17px;
+      padding: 15px 30px; border-radius: 12px; transition: background .15s, transform .15s;
+      box-shadow: 0 8px 24px rgba(76,139,245,.4);
+    }
+    .btn:hover { background: var(--blue2); transform: translateY(-2px); }
+    .btn svg { width: 20px; height: 20px; fill: currentColor; }
+    .subtle { color: var(--muted); font-size: 14px; margin-top: 14px; }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    h2 { font-size: 30px; text-align: center; margin-bottom: 8px; letter-spacing: -.5px; }
+    .section-sub { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+    /* Screenshots */
+    .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .shots figure {
+      background: var(--bg2); border: 1px solid var(--line);
+      border-radius: 14px; padding: 14px; overflow: hidden;
+    }
+    .shots img { width: 100%; border-radius: 8px; display: block; }
+    .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; text-align: center; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 14px; padding: 26px;
+    }
+    .feature .ico { font-size: 28px; margin-bottom: 12px; }
+    .feature h3 { font-size: 18px; margin-bottom: 6px; }
+    .feature p { color: var(--muted); font-size: 15px; }
+
+    /* Steps */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: s; }
+    .step { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 26px; position: relative; }
+    .step::before {
+      counter-increment: s; content: counter(s);
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--blue); color: #fff; font-weight: 700; margin-bottom: 14px;
+    }
+    .step h3 { font-size: 17px; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* Note */
+    .note {
+      background: rgba(76,139,245,.08); border: 1px solid rgba(76,139,245,.3);
+      border-radius: 12px; padding: 20px 24px; color: var(--muted); font-size: 15px;
+      max-width: 760px; margin: 0 auto;
+    }
+    .note strong { color: var(--text); }
+
+    /* CTA */
+    .cta { text-align: center; }
+
+    footer {
+      border-top: 1px solid var(--line); padding: 32px 0; text-align: center;
+      color: var(--muted); font-size: 14px;
+    }
+    footer a { margin: 0 8px; }
+
+    @media (max-width: 760px) {
+      .hero h1 { font-size: 34px; }
+      .shots, .features, .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand"><img src="logo.png" alt="VideoMerger logo" />VideoMerger</div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/vjymisal0/video-merger-for-windows">GitHub</a>
+        <a href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="download">
+      <div class="wrap">
+        <img class="logo" src="logo.png" alt="VideoMerger logo" />
+        <h1>Merge your videos <span class="grad">seamlessly</span></h1>
+        <p class="tag">A free Windows app that joins two or more videos into one — no ads, no watermark, works completely offline.</p>
+        <a class="btn" href="https://github.com/vjymisal0/video-merger-for-windows/releases/latest/download/VideoMergerSetup.exe">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Download for Windows
+        </a>
+        <p class="subtle">Free &middot; Windows 10 &amp; 11 (64-bit) &middot; ~79 MB installer</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>See it in action</h2>
+        <p class="section-sub">Drag, drop, reorder, merge — that's the whole flow.</p>
+        <div class="shots">
+          <figure>
+            <img src="screenshots/home.png" alt="VideoMerger home screen" />
+            <figcaption>Drop your clips and arrange the order</figcaption>
+          </figure>
+          <figure>
+            <img src="screenshots/mergedvideos.png" alt="VideoMerger merging 4K clips" />
+            <figcaption>Merging two 4K drone clips into one file</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Why VideoMerger</h2>
+        <p class="section-sub">Simple on the surface, smart underneath.</p>
+        <div class="features">
+          <div class="feature"><div class="ico">⚡</div><h3>Truly seamless</h3><p>Matching clips merge instantly with zero quality loss; mismatched clips are auto-normalized so the join is smooth.</p></div>
+          <div class="feature"><div class="ico">🎬</div><h3>Any format</h3><p>MP4, MKV, MOV, AVI, WebM and more. Mix resolutions and frame rates — VideoMerger handles it.</p></div>
+          <div class="feature"><div class="ico">🖐️</div><h3>Drag &amp; drop</h3><p>Drop files in, drag to reorder, click Merge. A clean modern interface with live progress.</p></div>
+          <div class="feature"><div class="ico">🔒</div><h3>100% offline</h3><p>Everything runs on your PC. Your videos never leave your computer. No account, no upload.</p></div>
+          <div class="feature"><div class="ico">🆓</div><h3>Free forever</h3><p>No ads, no watermark, no time limit, no paywall. Open source on GitHub.</p></div>
+          <div class="feature"><div class="ico">📦</div><h3>Just works</h3><p>One installer with everything bundled (including FFmpeg). Install and go.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="section-sub">Three steps from clips to one video.</p>
+        <div class="steps">
+          <div class="step"><h3>Add your videos</h3><p>Drag files onto the window or click “Add Videos”.</p></div>
+          <div class="step"><h3>Set the order</h3><p>Drag clips up or down until the sequence is right.</p></div>
+          <div class="step"><h3>Click Merge</h3><p>Pick where to save and let VideoMerger do the rest.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="note"><strong>Heads up:</strong> because this is free, unsigned software, Windows may show a SmartScreen “unknown publisher” warning the first time you run the installer. Just click <strong>More info → Run anyway</strong> — it's safe and expected.</p>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <h2>Ready to merge?</h2>
+        <p class="section-sub">Download once. Use forever.</p>
+        <a class="btn" href="https://github.com/vjymisal0/video-merger-for-windows/releases/latest/download/VideoMergerSetup.exe">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Download for Windows
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>
+        <a href="https://github.com/vjymisal0/video-merger-for-windows">GitHub</a> &middot;
+        <a href="https://github.com/vjymisal0/video-merger-for-windows/releases">All releases</a> &middot;
+        <a href="https://github.com/vjymisal0/video-merger-for-windows/issues">Report an issue</a>
+      </p>
+      <p style="margin-top:10px">VideoMerger is free software. Bundles FFmpeg (GPL). Made by vjymisal0.</p>
+    </div>
+  </footer>
+</body>
+</html>
