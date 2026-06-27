@@ -3,6 +3,16 @@
 A free Windows app that merges two or more videos **seamlessly**, shipped as a
 normal `.exe` with an installer wizard.
 
+## Screenshots
+
+| Add your clips | Merge in one click |
+| :---: | :---: |
+| ![Home screen](screenshots/home.png) | ![Videos merged](screenshots/mergedvideos.png) |
+| Drag & drop videos onto the drop zone, then reorder them however you like. | Each clip shows its resolution and duration; the progress bar tracks the merge to 100%. |
+
+> The example above merges two **4K (3840×2160)** DJI drone clips into a single
+> `merged.mp4` — no quality loss, no re-encode when the formats match.
+
 ## How it merges (seamless)
 - **Matching clips** (same codec / resolution / fps) → fast **stream copy**:
   instant and lossless.
