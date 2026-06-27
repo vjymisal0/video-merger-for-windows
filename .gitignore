@@ -1,0 +1,26 @@
+# Bundled FFmpeg binaries — fetch with scripts/fetch_ffmpeg.ps1 (too large for git)
+/bin/ffmpeg.exe
+/bin/ffprobe.exe
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# PyInstaller build output (Phase 3)
+/build/*
+!/build/.gitkeep
+/dist/
+
+# Test fixtures / scratch outputs
+/samples/
+*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
