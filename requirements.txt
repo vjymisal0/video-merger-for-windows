@@ -3,4 +3,8 @@ PySide6>=6.6,<6.8        # Qt UI (Phase 2)
 
 # Build (Phase 3 / 4)
 pyinstaller>=6.3         # bundle into a Windows .exe
+Pillow>=10.0            # generate the app icon (scripts/make_icon.py)
 # Inno Setup (iscc.exe) is installed separately from https://jrsoftware.org/
+
+# Tests (Phase 5) — optional; the suite also runs standalone without pytest
+pytest>=8.0

@@ -62,7 +62,20 @@ Headless/scriptable mode: `VideoMerger.exe --cli out.mp4 a.mp4 b.mp4`
 - [x] **Phase 2** — PySide6 GUI: drag-drop, reorderable list, progress bar, dark theme (verified).
 - [x] **Phase 3** — Package into `VideoMerger.exe` with PyInstaller (verified, FFmpeg bundled).
 - [x] **Phase 4** — `VideoMergerSetup.exe` installer with Inno Setup (verified install/run/uninstall).
-- [ ] **Phase 5** — Testing matrix + optional code signing.
+- [x] **Phase 5** — Automated test suite (10 scenarios, all passing) + code-signing guide.
+
+## Testing (Phase 5 — DONE)
+```powershell
+python -m tests.test_merge      # standalone, no pytest required
+# or: pytest tests/test_merge.py
+```
+Covers: uniform stream-copy, mixed resolution/fps re-encode, 5-clip merge, mixed
+containers (mp4+mkv+webm), clip with no audio, differing audio sample rates,
+special characters in paths, forced re-encode, and error handling (single input,
+missing file).
+
+**Code signing** (removes the SmartScreen "unknown publisher" warning) is
+optional and needs a paid certificate — see [docs/CODE_SIGNING.md](docs/CODE_SIGNING.md).
 
 ## Build the installer (Phase 4 — DONE)
 ```powershell
