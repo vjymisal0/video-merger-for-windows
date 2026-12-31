@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12" # PySide6 below 6.8 has no builds for newer versions.
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v6
+        with:
+          path: |
+            bin/ffmpeg.exe
+            bin/ffprobe.exe
+          key: ffmpeg-${{ hashFiles('scripts/fetch_ffmpeg.ps1') }}
+      - name: Fetch FFmpeg
+        run: powershell -ExecutionPolicy Bypass -File scripts\fetch_ffmpeg.ps1
+      - run: python -m pytest tests/test_merge.py
+      - name: Open the main window
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -c "from PySide6.QtWidgets import QApplication; from src.ui import MainWindow; app = QApplication([]); win = MainWindow(); win.show(); app.processEvents()"
+      - run: python -m PyInstaller --noconfirm --clean VideoMerger.spec
+      - name: Merge two clips with the built app
+        shell: pwsh
+        run: |
+          foreach ($clip in 'a', 'b') {
+            bin\ffmpeg.exe -v error -f lavfi -i testsrc=duration=1:size=320x240:rate=30 -pix_fmt yuv420p "$clip.mp4"
+            if ($LASTEXITCODE) { exit 1 }
+          }
+          # The app has no console, so wait for the process and read its exit code.
+          $app = Start-Process dist\VideoMerger\VideoMerger.exe -ArgumentList '--cli', 'out.mp4', 'a.mp4', 'b.mp4' -Wait -PassThru
+          if ($app.ExitCode) { throw "VideoMerger.exe exited with $($app.ExitCode)" }
+          $seconds = [double](bin\ffprobe.exe -v error -show_entries format=duration -of csv=p=0 out.mp4)
+          if ([math]::Abs($seconds - 2) -gt 0.2) { throw "Expected 2 seconds, got $seconds" }
