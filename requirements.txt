@@ -7,4 +7,4 @@ Pillow>=10.0            # generate the app icon (scripts/make_icon.py)
 # Inno Setup (iscc.exe) is installed separately from https://jrsoftware.org/
 
 # Tests (Phase 5) — optional; the suite also runs standalone without pytest
-pytest>=8.0
+pytest>=9.2.0
